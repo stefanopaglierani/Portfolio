@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nitro Underground — case study | Stefano Paglierani</title>
+<title>Nitro-Racers — case study | Stefano Paglierani</title>
 <meta name="description" content="A 3D street-racing game for Windows PC built in Godot: hand-written vehicle physics measured by a test bench, circuits written as text maps, a world streamed in tiles, first tuned for a mid-range Android phone.">
-<meta property="og:title" content="Nitro Underground — case study | Stefano Paglierani">
+<meta property="og:title" content="Nitro-Racers — case study | Stefano Paglierani">
 <meta property="og:description" content="A 3D street-racing game for Windows PC built in Godot: hand-written vehicle physics measured by a test bench, circuits written as text maps, a world streamed in tiles, first tuned for a mid-range Android phone.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/nitro/v0.21-costa.jpg">
@@ -25,14 +25,14 @@
 </header>
 <main id="main">
 <div class="wrap">
-  <p class="crumbs"><a href="index.html#work">Work</a> / Nitro Underground</p>
+  <p class="crumbs"><a href="index.html#work">Work</a> / Nitro-Racers</p>
   <div class="case-head">
     <div>
-      <h1 class="wide">Nitro Underground</h1>
-      <p class="lead">A 3D street-racing game for Windows PC, developed on an Android phone until version 0.26: overtaking through traffic, nitro, drifts, jumps, and police that show up when you cause too much damage. Name, world and circuits are original.</p>
-      <div class="actions"><a class="btn solid" href="https://github.com/stefanopaglierani/nitro-underground">Source on GitHub</a><a class="btn" href="https://github.com/stefanopaglierani/nitro-underground/blob/prova-pc/docs/STORIA.md">Development diary</a></div>
+      <h1 class="wide">Nitro-Racers</h1>
+      <p class="lead">A 3D street-racing game for Windows PC, developed on an Android phone until version 0.26: overtaking through traffic, nitro, drifts, jumps, damage and rivals who fight for every position. Name, world and circuits are original. Called Nitro-Racers since 11 December 2026; it started as Nitro Underground.</p>
+      <div class="actions"><a class="btn solid" href="https://github.com/stefanopaglierani/nitro-underground">Source on GitHub</a><a class="btn" href="https://github.com/stefanopaglierani/nitro-underground/blob/prova-pc/docs/HISTORY.md">Development diary</a></div>
     </div>
-    <div class="plate"><dl><dt>Role</dt><dd>Concept, game design, product direction and every play-test</dd><dt>Built with</dt><dd>Godot 4.7, GDScript, Jolt physics, Vulkan; Windows only since 22 November (OpenGL ES on Android before that)</dd><dt>Timeline</dt><dd>27 October to 22 November 2026: v0.1 to v0.26 in 16 days, then the move to PC with v0.27&ndash;v0.31</dd><dt>Status</dt><dd>Playable prototype, v0.31</dd><dt>Code</dt><dd>About 7,500 lines of GDScript, written by Claude under my direction</dd></dl></div>
+    <div class="plate"><dl><dt>Role</dt><dd>Concept, game design, product direction and every play-test</dd><dt>Built with</dt><dd>Godot 4.7, GDScript, Jolt physics, Vulkan; Windows only since 22 November (OpenGL ES on Android before that)</dd><dt>Timeline</dt><dd>27 October to 22 November 2026: v0.1 to v0.26 in 16 days, then the move to PC with v0.27&ndash;v0.31; 4&ndash;12 December: 14 circuits, 10-car races and the new name</dd><dt>Status</dt><dd>Playable prototype, v0.31 plus the December 2026 work</dd><dt>Code</dt><dd>About 7,500 lines of GDScript, written by Claude under my direction</dd></dl></div>
   </div>
 </div><div class="wrap"><figure class="case-hero"><img src="assets/img/nitro/v0.21-costa.jpg" alt="Racing along a coastal road with palm trees, white houses and rocks" width="1280" height="720" loading="lazy"><figcaption>Version 0.21, the coast circuit: 51 new environment models placed along the road by code.</figcaption></figure></div><div class="wrap"><section class="case-body">
   <h2>Why it exists</h2>
@@ -68,16 +68,17 @@
   <h2>Circuits anyone can write</h2>
   <div>
 
-<p>I wanted more varied circuits, and I wanted to draw them myself without programming. So the game reads a tiny language in Italian that reads like satnav directions, one piece of road per line:</p>
-<pre class="code"><code><span class="c"># ROUTE 66 - map of the "Desert" circuit</span>
-<span class="k">PARTENZA</span>
-<span class="k">DRITTO</span> 520            <span class="c"># the long Route 66 straight</span>
-<span class="k">DESTRA</span> 60 220         <span class="c"># very fast sweeper</span>
-<span class="k">SALITA</span> 4
-<span class="k">ESSE SINISTRA</span> 45 70   <span class="c"># into the canyon</span>
-<span class="k">TORNANTE DESTRA</span> 24    <span class="c"># hairpin at the bottom of the canyon</span></code></pre>
-<p>The game closes the loop by itself, adjusting curves and straights so the finish meets the start, then builds the road, the terrain, the racing line and the speed the AI should carry through each corner. Checkpoint times come from the same racing line: each section allows its ideal time &times; 1.55 + 4 seconds.</p>
-<figure class="wide-figure"><img src="assets/img/nitro/mappe-circuiti.png" alt="Four circuit outlines coloured by altitude from yellow to red" width="1630" height="400" loading="lazy"><figcaption>Mountain (2.8 km), Coast (2.0 km), Night City (2.2 km) and Desert (1.7 km), drawn from their text maps. Colour shows altitude.</figcaption></figure>
+<p>I wanted more varied circuits, and I wanted to draw them myself without programming. So the game reads a tiny language that reads like satnav directions, one piece of road per line. It started in Italian; since 12 December the maps use English commands, and the old Italian keywords still work:</p>
+<pre class="code"><code><span class="c"># ROAD 66 - route, from Stefano's marked map</span>
+<span class="k">OPEN</span>
+<span class="k">STRAIGHT</span> 230
+<span class="k">START</span>
+<span class="k">STRAIGHT</span> 50
+<span class="k">LEFT</span> 12 350
+<span class="k">RIGHT</span> 72 250
+<span class="k">STRAIGHT</span> 230</code></pre>
+<p>The game closes the loop by itself, adjusting curves and straights so the finish meets the start, then builds the road, the terrain, the racing line and the speed the AI should carry through each corner. Until December, checkpoint times came from the same racing line; since 6 December there are no checkpoints, and a map can also say <code>OPEN</code> for a point-to-point route with a <code>FINISH</code>.</p>
+<figure class="wide-figure"><img src="assets/img/nitro/mappe-circuiti.png" alt="Four circuit outlines coloured by altitude from yellow to red" width="1630" height="400" loading="lazy"><figcaption>The first four circuits, Mountain (2.8 km), Coast (2.0 km), Night City (2.2 km) and Desert (1.7 km), drawn from their text maps. Colour shows altitude.</figcaption></figure>
 
   </div>
 </section></div><div class="wrap"><section class="case-body">
@@ -146,6 +147,27 @@
 
   </div>
 </section></div><div class="wrap"><section class="case-body">
+  <h2>December: a tour of the world</h2>
+  <div>
+
+<p>From 4 December I asked for new circuits, each one with its own features and textures, as faithful as possible to the real setting. By 9 December there were 14: three-lap circuits (Caribbean, USA City, Alpine Circuit, Italian Lakes, New Delhi, Isle of Man, Greece, Tokyo, Kangaroo Canyon in Australia and Dubai) and point-to-point routes (Road 66, Autobahn Black Forest, Scandinavian Road and French Riviera). Each has its own kit of houses, plants and monuments made for the game, inspired by the real ones without copying them. Several were redrawn from maps I marked by hand, with shortcuts that count for the lap.</p>
+<div class="gallery three">
+  <figure class=""><img src="assets/img/nitro/dec-dubai.jpg" alt="A red coupé on a wide desert avenue towards the sea, with white and red apartment blocks and a tall stepped white tower ahead" width="1280" height="720" loading="lazy"><figcaption>Dubai: the avenue towards the sea and a stepped tower drawn for the game (6 December).</figcaption></figure>
+  <figure class=""><img src="assets/img/nitro/dec-sydney.jpg" alt="A theatre with curved white sails on a sandy point in a blue bay, with red sandstone cliffs behind" width="1280" height="720" loading="lazy"><figcaption>The Australian circuit: a theatre with curved sails and a red sandstone canyon (6 December).</figcaption></figure>
+  <figure class=""><img src="assets/img/nitro/dec-rain-delhi.jpg" alt="A red coupé on dark wet asphalt in heavy rain, with guardrails, trees and grey mountains under storm clouds" width="1280" height="720" loading="lazy"><figcaption>New Delhi in the rain: the weather is rolled like a die before every race (6 December).</figcaption></figure>
+</div>
+<p>The weather now changes the driving: grip is 0.8 of the dry value in the rain and 0.65 on snow, for the player and the rivals, who take corners proportionally slower. On a test lap of New Delhi that meant 1:35.5 in clear weather and 1:45.8 in the rain. The time of day can be chosen by clicking its picture, or left to chance.</p>
+<p>On 10 and 11 December races grew to 10 cars, with time gaps to the leader and damage for every car: dents, scratches and smoke drawn by a shader, and a hood that flies off after a strong frontal hit. The rivals got three &ldquo;whiskers&rdquo; that look ahead for poles, walls and stopped cars up to 60 m away, steering towards the free side or braking. In one race on each circuit, before and after:</p>
+<div class="table-scroll"><table class="numbers">
+<thead><tr><th>Race</th><th>Hits against fixed objects</th><th>Rivals retired</th></tr></thead>
+<tbody>
+<tr><th>New Delhi</th><td>78 &rarr; 32</td><td>3 &rarr; 0 (worst damage 61%)</td></tr>
+<tr><th>USA City</th><td>5 &rarr; 2</td><td>&mdash;</td></tr>
+</tbody></table></div>
+<p>The same days brought the new name, Nitro-Racers, a &ldquo;modern American comic&rdquo; look on every circuit (solid colours, crisp shadows, ink outlines and one palette per circuit), races chosen on a neon world map with an animated preview of each circuit, and a new interface built on the pages and buttons I designed. On 12 December the whole repository, from documents to code comments and track maps, was translated into English.</p>
+
+  </div>
+</section></div><div class="wrap"><section class="case-body">
   <h2>Licences, tracked one by one</h2>
   <div>
 
@@ -175,8 +197,11 @@
 <tr><th>v0.27</th><td>Windows only: Android build removed, keyboard controls, four camera views, full screen, first Windows executable</td></tr>
 <tr><th>v0.28&ndash;v0.29</th><td>ABS and traction control with a warning light, an EXIT button, all 51 cars at the dealer; smarter rivals and traffic that moves aside</td></tr>
 <tr><th>v0.30&ndash;v0.31</th><td>An 8 km tropical island opens the campaign; one camera key and a new bumper view instead of the cockpit</td></tr>
+<tr><th>4&ndash;9 Dec</th><td>14 circuits from around the world with their own kits, dice-roll weather, no more checkpoints, shortcuts, time of day to choose</td></tr>
+<tr><th>10&ndash;11 Dec</th><td>10 cars per race with time gaps and visible damage, the name Nitro-Racers, the &ldquo;modern American comic&rdquo; style, a world map with previews, a new digital dashboard, pages and buttons designed by me</td></tr>
+<tr><th>12 Dec</th><td>The whole repository translated into English</td></tr>
 </tbody></table></div>
-<p>The <a href="https://github.com/stefanopaglierani/nitro-underground/blob/prova-pc/docs/STORIA.md">development diary</a> (in Italian) records, version by version, what I asked for and how it was built. The <a href="https://github.com/stefanopaglierani/nitro-underground/blob/prova-pc/docs/TECNICO.md">technical document</a> covers architecture, AI rivals, audio and performance in depth.</p>
+<p>The <a href="https://github.com/stefanopaglierani/nitro-underground/blob/prova-pc/docs/HISTORY.md">development diary</a> records, version by version, what I asked for and how it was built. The <a href="https://github.com/stefanopaglierani/nitro-underground/blob/prova-pc/docs/TECHNICAL.md">technical document</a> covers architecture, AI rivals, audio and performance in depth.</p>
 
   </div>
 </section></div><div class="wrap"><nav class="next" aria-label="Projects"><span></span><a href="project-xplore-parkour.html">Next: XPLORE Parkour</a></nav></div>

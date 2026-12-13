@@ -32,7 +32,7 @@
       <p class="lead">A zero-cost pipeline that runs a YouTube channel of relaxing ambience videos: a scene inspired by a real place, gentle animation, layered natural sound, and an automatic upload, all on GitHub Actions while my PC is off.</p>
       <div class="actions"><a class="btn solid" href="https://www.youtube.com/@relaxing-video-b1k">Watch on YouTube</a><a class="btn" href="https://github.com/stefanopaglierani/cozy-ambience">Source on GitHub</a></div>
     </div>
-    <div class="plate"><dl><dt>Role</dt><dd>Concept, visual and sound standards, approval of every scene, publishing</dd><dt>Built with</dt><dd>Python, NumPy, Pillow, ffmpeg, Depth Anything V2, YouTube Data API, GitHub Actions</dd><dt>Timeline</dt><dd>Live since 17 October 2026</dd><dt>Output</dt><dd>30 scenes uploaded; long videos of 30&ndash;45 minutes plus Shorts</dd><dt>Cost</dt><dd>Zero: free CI minutes and open-source tools</dd></dl></div>
+    <div class="plate"><dl><dt>Role</dt><dd>Concept, visual and sound standards, approval of every scene, publishing</dd><dt>Built with</dt><dd>Python, NumPy, Pillow, ffmpeg, Depth Anything V2, YouTube Data API, GitHub Actions</dd><dt>Timeline</dt><dd>Live since 17 October 2026</dd><dt>Output</dt><dd>33 scenes uploaded; long videos of 30&ndash;45 minutes, three hours since 8 December, plus Shorts</dd><dt>Cost</dt><dd>Zero: free CI minutes and open-source tools</dd></dl></div>
   </div>
 </div><div class="wrap"><figure class="case-hero"><img src="assets/img/cozy/fjord-porch-rain.jpg" alt="A wooden porch above a Norwegian fjord on a rainy afternoon, with a lantern, a blanket and waterfalls on the cliffs" width="1376" height="768" loading="lazy"><figcaption>Rainy afternoon on a Norwegian fjord porch, the channel's first scene. Images are AI artwork inspired by real places, and every video says so.</figcaption></figure></div><div class="wrap"><section class="case-body">
   <h2>From one picture to 45 minutes</h2>
@@ -47,6 +47,7 @@
   <div><b>Upload</b><span>Private on YouTube, with the synthetic-content flag on</span></div>
 </div>
 <p>The animation is procedural, written in Python with NumPy: rain on three depths, snow, drifting fog, clouds that move 31 pixels per loop, meadows swaying in gusts, water flowing along its current with sun glints, steam rising from a cup. Every particle travels a whole number of screens per cycle, so the 20-second loop repeats for 45 minutes without a visible jump.</p>
+<p>Since 8 December the long videos run for three hours. To render one on a free GitHub runner, the workflow&rsquo;s time limit went from 150 to 300 minutes, unused preinstalled tools are deleted to free disk space, and the video bitrate is capped at 8 Mbit/s so that a file stays under about 11 GB.</p>
 
   </div>
 </section></div><div class="wrap"><section class="case-body">
